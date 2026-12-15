@@ -1,0 +1,25 @@
+#!/bin/sh
+# DO NOT EDIT OR DELETE — required for assessment submission
+
+current_branch=$(git rev-parse --abbrev-ref HEAD)
+
+required_files="APPROACH.md CHANGES.md API.md"
+for f in $required_files; do
+  if ! find . -maxdepth 3 -type f -iname "$f" | grep -q .; then
+    echo "Push rejected: $f is required at repository root."
+    exit 1
+  fi
+done
+
+if [ "$current_branch" != "main" ]; then
+  echo "Push rejected. Only pushes to 'main' are allowed."
+  exit 1
+fi
+
+echo "Running Maven tests before push..."
+mvn test -q || {
+  echo "Tests failed — test must pass 'mvn test'. Push aborted."
+  exit 1
+}
+
+exit 0
