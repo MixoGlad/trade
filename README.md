@@ -184,6 +184,33 @@ assessment.api.base-path=
 
 ---
 
+## Git Commit Documentation
+
+Use concise, specific commit messages that describe the change. Prefer action-oriented wording and avoid vague messages.
+
+**Good examples:**
+
+```text
+git commit -m "Add login feature"
+git commit -m "Fix bug in payment validation"
+git commit -m "Update user profile page design"
+git commit -m "Implement search functionality"
+```
+
+**Avoid:**
+
+```text
+git commit -m "changes"
+git commit -m "fix"
+git commit -m "asdf"
+```
+
+The installed `commit-msg` hook rejects blank subjects and these three exact vague examples. Use a message that describes a specific change.
+
+Keep commits focused so the history communicates how the work evolved.
+
+---
+
 ## AI Tool Usage
 
 AI tools are permitted. The assessment is designed so that judgment, diagnosis, and design decisions matter more than generated output. The live session is specifically structured to probe the decisions documented in your `APPROACH.md` — be prepared to justify every trade-off verbally.

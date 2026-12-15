@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+message_file=${1:?commit message file is required}
+subject=$(head -n 1 "$message_file" | tr -d '\r' | tr '[:upper:]' '[:lower:]' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+
+case "$subject" in
+    ""|"changes"|"fix"|"asdf")
+        echo "Commit rejected: use a specific, action-oriented subject." >&2
+        echo 'Example: "Fix bug in payment validation".' >&2
+        exit 1
+        ;;
+esac

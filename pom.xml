@@ -76,6 +76,10 @@
                                       tofile="${project.basedir}/.git/hooks/pre-push"
                                       overwrite="false"/>
                                 <chmod file="${project.basedir}/.git/hooks/pre-push" perm="755"/>
+                                <copy file="${project.basedir}/git-hooks/commit-msg"
+                                      tofile="${project.basedir}/.git/hooks/commit-msg"
+                                      overwrite="false"/>
+                                <chmod file="${project.basedir}/.git/hooks/commit-msg" perm="755"/>
                             </target>
                         </configuration>
                         <goals>
