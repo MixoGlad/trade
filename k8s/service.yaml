@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: stocktrade
+  namespace: default
+  labels:
+    app.kubernetes.io/name: stocktrade
+    app.kubernetes.io/managed-by: containerization-assist
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: stocktrade
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP

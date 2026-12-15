@@ -12,6 +12,8 @@ public interface TradeRepository extends JpaRepository<Trade, Integer> {
 
     List<Trade> findByUser_IdOrderByIdAsc(Integer userId);
 
+    List<Trade> findByUser_IdOrderByTimestampAscIdAsc(Integer userId);
+
     boolean existsBySymbol(String symbol);
 
     List<Trade> findBySymbolAndTypeAndTimestampGreaterThanEqualAndTimestampLessThanOrderByIdAsc(

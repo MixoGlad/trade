@@ -1,7 +1,9 @@
 package com.dvtsoftware.stocktrade.controller;
 
+import com.dvtsoftware.stocktrade.model.PortfolioResponse;
 import com.dvtsoftware.stocktrade.model.StockPriceResponse;
 import com.dvtsoftware.stocktrade.model.Trade;
+import com.dvtsoftware.stocktrade.service.PortfolioService;
 import com.dvtsoftware.stocktrade.service.StockPriceService;
 import com.dvtsoftware.stocktrade.service.TradeService;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -25,10 +27,15 @@ public class TradeController {
 
     private final TradeService tradeService;
     private final StockPriceService stockPriceService;
+    private final PortfolioService portfolioService;
     
-    public TradeController(TradeService tradeService, StockPriceService stockPriceService) {
+    public TradeController(
+            TradeService tradeService,
+            StockPriceService stockPriceService,
+            PortfolioService portfolioService) {
         this.tradeService = tradeService;
         this.stockPriceService = stockPriceService;
+        this.portfolioService = portfolioService;
     }
 
     @DeleteMapping("/erase")
@@ -58,6 +65,11 @@ public class TradeController {
     @GetMapping("/trades/users/{userId}")
     public List<Trade> getTradesByUser(@PathVariable("userId") Integer userId) {
         return tradeService.getTradesByUser(userId);
+    }
+
+    @GetMapping("/trades/users/{userId}/portfolio")
+    public PortfolioResponse getPortfolio(@PathVariable("userId") Integer userId) {
+        return portfolioService.getPortfolio(userId);
     }
 
     @GetMapping("/trades/stocks/{symbol}")

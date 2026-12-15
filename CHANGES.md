@@ -82,4 +82,13 @@ Document **every starter defect you fixed** and **material refactors**. Evaluato
 
 ## Phase B notes
 
-Brief pointer to where portfolio logic lives (service class, tests).
+- `PortfolioService.getPortfolio` derives holdings from user trades using FIFO lots ordered by timestamp and trade ID.
+- Sells larger than available lots return 422; closed positions are omitted, and average cost uses `HALF_UP` at four decimal places.
+- `PortfolioServiceTest` covers FIFO, rounding, closed positions, empty portfolios, oversells, and symbol ordering; `PortfolioControllerTest` covers empty and malformed-ID responses.
+- `azure-pipelines.yml` selects Java 21, runs `mvn -B clean test`, and publishes JUnit results on `main`; Azure Repos PR validation is configured through a Build validation branch policy.
+
+## Containerization
+
+- Added a multi-stage Java 21 image, Compose service, and Kubernetes Deployment/Service/ConfigMap.
+- Kept one Kubernetes replica with a `Recreate` strategy because H2 is in-memory and replicas would otherwise have separate trade data.
+- The runtime uses a non-root UID, a read-only root filesystem, a writable temporary volume, and HTTP health probes on `/trades`.

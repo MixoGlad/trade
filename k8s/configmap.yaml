@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: stocktrade-config
+  namespace: default
+  labels:
+    app.kubernetes.io/name: stocktrade
+    app.kubernetes.io/managed-by: containerization-assist
+data:
+  SERVER_PORT: "8000"

@@ -147,6 +147,25 @@ mvn clean test          # public Phase A suite + your tests
 mvn spring-boot:run     # port 8000
 ```
 
+For Azure DevOps, create a pipeline that uses the repository's `azure-pipelines.yml`. It runs on commits to `main`. For Azure Repos, add a Build validation branch policy on `main` to run it for pull requests.
+
+## Containers
+
+Run the API locally with Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+The service is available at `http://localhost:8000`. It uses in-memory H2, so trades are lost when the container stops; Compose intentionally has no separate database or persistent data volume.
+
+The Kubernetes manifests are in `k8s/`. Make the `stocktrade:dev` image available to your cluster (load it into a local cluster, or build and push it to a registry and update the manifest), then run:
+
+```bash
+kubectl apply -f k8s/
+kubectl port-forward -n default service/stocktrade 8000:8000
+```
+
 Configure base path in `src/test/resources/application.properties` if needed:
 
 ```properties
