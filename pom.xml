@@ -74,7 +74,7 @@
                                 <echo message="Installing pre-push git hook..."/>
                                 <copy file="${project.basedir}/git-hooks/pre-push"
                                       tofile="${project.basedir}/.git/hooks/pre-push"
-                                      overwrite="true"/>
+                                      overwrite="false"/>
                                 <chmod file="${project.basedir}/.git/hooks/pre-push" perm="755"/>
                             </target>
                         </configuration>
