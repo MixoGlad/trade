@@ -39,6 +39,11 @@ public class TradeController {
         this.portfolioService = portfolioService;
     }
 
+    @GetMapping("/")
+    public String getApiInfo() {
+        return "StockTrade API";
+    }
+
     @DeleteMapping("/erase")
     public ResponseEntity<Void> erase() {
         tradeService.erase();

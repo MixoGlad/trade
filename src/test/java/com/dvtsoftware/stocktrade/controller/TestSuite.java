@@ -8,6 +8,7 @@ import org.junit.platform.suite.api.Suite;
         TradesControllerTest.class,
         StocksControllerTest.class,
         ResourcesControllerTest.class,
+        RootControllerTest.class,
         NoResourcesStocksControllerTest.class,
         NoResourcesTradesControllerTest.class
 })

@@ -147,6 +147,8 @@ mvn clean test          # public Phase A suite + your tests
 mvn spring-boot:run     # port 8000
 ```
 
+The root URL (`http://localhost:8000/`) returns `StockTrade API`. Use `/trades` to access the trades endpoint.
+
 For Azure DevOps, create a pipeline that uses the repository's `azure-pipelines.yml`. It runs on commits to `main`. For Azure Repos, add a Build validation branch policy on `main` to run it for pull requests.
 
 ## Containers
