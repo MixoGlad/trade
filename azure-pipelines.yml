@@ -27,3 +27,20 @@ steps:
       testResultsFormat: JUnit
       testResultsFiles: '**/surefire-reports/TEST-*.xml'
       failTaskOnFailedTests: true
+
+  - script: mvn -B package -DskipTests
+    displayName: Build executable JAR
+
+  - task: CopyFiles@2
+    displayName: Stage executable JAR
+    inputs:
+      SourceFolder: '$(System.DefaultWorkingDirectory)/target'
+      Contents: 'stocktrade-*.jar'
+      TargetFolder: '$(Build.ArtifactStagingDirectory)/jar'
+
+  - task: PublishPipelineArtifact@1
+    displayName: Publish JAR release artifact
+    inputs:
+      targetPath: '$(Build.ArtifactStagingDirectory)/jar'
+      artifact: 'stocktrade-release'
+      publishLocation: 'pipeline'
